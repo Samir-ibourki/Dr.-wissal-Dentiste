@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { navLinks, PHONE_TEL } from "../utils/utils";
+import { useLayoutEffect } from "react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -10,22 +11,49 @@ export default function Navbar() {
 
   const headerRef = useRef(null);
   const mobileMenuRef = useRef(null);
-  const isFirstRender = useRef(true);
+  const prevOpenRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia();
 
     mm.add(
       "(prefers-reduced-motion: no-preference)",
       () => {
-        gsap.from(".nav-el", {
-          y: -12,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.05,
-          ease: "power3.out",
-          clearProps: "all",
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out", force3D: true },
         });
+
+        tl.from(
+          ".nav-logo",
+          {
+            x: -36,
+            opacity: 0,
+            duration: 0.6,
+            clearProps: "all",
+          },
+          0.08,
+        )
+          .from(
+            ".nav-right",
+            {
+              x: 36,
+              opacity: 0,
+              duration: 0.6,
+              clearProps: "all",
+            },
+            "<",
+          )
+          .from(
+            ".nav-link",
+            {
+              y: -10,
+              opacity: 0,
+              duration: 0.45,
+              stagger: 0.04,
+              clearProps: "all",
+            },
+            "<0.04",
+          );
       },
       headerRef,
     );
@@ -37,11 +65,8 @@ export default function Navbar() {
     const menuEl = mobileMenuRef.current;
     if (!menuEl) return;
 
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      gsap.set(menuEl, { display: "none" });
-      return;
-    }
+    if (prevOpenRef.current === open) return;
+    prevOpenRef.current = open;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(menuEl, { display: open ? "block" : "none", opacity: 1 });
@@ -68,7 +93,10 @@ export default function Navbar() {
   }, [open]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -96,17 +124,17 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 overflow-x-clip transition-[background-color,box-shadow] duration-300 ${
         scrolled || open
-          ? "border-b border-ink/6 bg-white/90 shadow-[0_6px_24px_rgba(17,19,24,0.04)] backdrop-blur-xl"
+          ? "border-b border-ink/6 bg-white/90 shadow-[0_6px_24px_rgba(17,19,24,0.04)] backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
       <div className="mx-auto flex h-20 max-w-360 items-center justify-between gap-4 px-6 sm:px-10 lg:px-14">
-        {/* Left: Micro-badge Tooth Icon + Brand Name */}
+        {/* left logo */}
         <a
           href="#accueil"
-          className="nav-el flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-ink"
+          className="nav-logo flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-ink"
         >
           <span className="inline-flex size-7.5 items-center justify-center rounded-lg bg-surface-soft text-brand shadow-2xs">
             <svg
@@ -121,17 +149,17 @@ export default function Navbar() {
           <span>Dr Wissal Qafli</span>
         </a>
 
-        {/* Center Navigation */}
+        {/* Center navig */}
         <nav aria-label="Navigation principale" className="hidden lg:block">
           <ul className="flex items-center gap-7">
             {navLinks.map((link) => {
               const isActive = active === link.id;
               return (
-                <li key={link.id} className="nav-el">
+                <li key={link.id} className="nav-link">
                   <a
                     href={`#${link.id}`}
                     aria-current={isActive ? "page" : undefined}
-                    className={`text-[13px] transition-colors duration-200 ${
+                    className={`text-[16px] transition-colors duration-200 ${
                       isActive
                         ? "font-medium text-ink"
                         : "font-normal text-ink-secondary hover:text-brand"
@@ -145,11 +173,11 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        {/* Right: Detached Split-Pill CTA + Mobile Toggle */}
-        <div className="flex items-center gap-2">
+        {/* right */}
+        <div className="nav-right flex items-center gap-2">
           <a
             href={`tel:${PHONE_TEL}`}
-            className="nav-el group hidden items-center gap-1.5 sm:inline-flex"
+            className="group hidden items-center gap-1.5 sm:inline-flex"
           >
             <span className="inline-flex h-10 items-center rounded-full bg-brand px-5 text-xs font-medium text-white shadow-sm shadow-brand/25 transition-colors duration-200 group-hover:bg-brand-hover">
               Prendre RDV
@@ -167,16 +195,17 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-            className="nav-el inline-flex size-10 items-center justify-center rounded-full bg-surface-soft text-ink lg:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full bg-surface-soft text-ink lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* mobile dropdown */}
       <nav
         ref={mobileMenuRef}
+        style={{ display: "none" }}
         aria-label="Navigation mobile"
         aria-hidden={!open}
         className="border-t border-ink/6 bg-white px-6 pb-6 pt-3 shadow-lg lg:hidden"
