@@ -1,1 +1,61 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Orvia Dental Minimalist Palette */
+  --color-canvas: #ffffff;
+  --color-surface: #fafafb;
+  --color-surface-soft: #eef1ff;
+
+  --color-ink: #111318;
+  --color-ink-secondary: #52555e;
+  --color-ink-muted: #8b909e;
+
+  --color-brand: #6d84f7;
+  --color-brand-hover: #566eeb;
+  --color-focus: #6d84f7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
