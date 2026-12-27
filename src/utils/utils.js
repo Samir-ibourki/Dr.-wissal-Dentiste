@@ -150,24 +150,86 @@ export const REVIEWS_SUMMARY = {
 
 export const REVIEW_HIGHLIGHTS = [
   {
-    tag: "Compétence & précision",
+    name: "Patient vérifié",
+    context: "Hygiène & pédagogie · Google",
     quote:
-      "Des explications claires à chaque étape du traitement et une vraie maîtrise en orthodontie et soins dentaires.",
-    author: "Retours patients · Google",
+      "En plus d'une hygiène irréprochable et d'un accueil agréable, elle prend le temps d'expliquer chaque geste, ce qui rassure énormément. Les soins sont délicats, efficaces et le résultat est parfait.",
   },
   {
-    tag: "Accueil & ponctualité",
+    name: "Khdija Belfedil",
+    context: "Soins dentaires · Google",
     quote:
-      "Une équipe chaleureuse et bienveillante, avec un respect apprécié des horaires de rendez-vous.",
-    author: "Retours patients · DabaDoc",
+      "Une dentiste exceptionnelle, douce, compétente et très attentionnée. Son professionnalisme et la qualité de ses soins inspirent confiance. Je la recommande sans hésitation.",
   },
   {
-    tag: "Propreté & confort",
+    name: "Yassine Mahrous",
+    context: "Orthodontie · Local Guide Google",
     quote:
-      "Un cabinet propre, soigné et rassurant en plein centre d'Agadir, facile d'accès en face de Daily's.",
-    author: "Retours patients · Google",
+      "Après un traitement de presque 3 ans (appareil dentaire et autres prestations), Dr Wissal a toujours démontré un haut niveau de professionnalisme, écoute attentive et conseils pertinents. Je recommande 5/5.",
+  },
+  {
+    name: "Nadège Auffret",
+    context: "Urgence dentaire · Local Guide Google",
+    quote:
+      "Une dentiste exceptionnelle qui a tout simplement sauvé nos vacances ! Pris en urgence le matin à Agadir, j'ai été soigné avec une rapidité et une efficacité remarquables.",
+  },
+  {
+    name: "Yassine Saadi",
+    context: "Urgence & écoute · Google",
+    quote:
+      "Je recommande vivement le Cabinet Dentaire Dr Wissal Qafli à Agadir. J'ai été pris en charge en cas d'urgence, avec un grand professionnalisme, beaucoup d'écoute et une efficacité remarquable.",
+  },
+  {
+    name: "Joan Williams",
+    context: "Urgence & soins · Local Guide Google",
+    quote:
+      "Arriving from the UK with severe toothache, I saw Dr Wissal Qafli. She was professional, caring and gentle. The extraction was quick and painless, and she repaired my broken front teeth.",
+  },
+  {
+    name: "Fatima Akharraz",
+    context: "Consultation · Google",
+    quote:
+      "Dès ma première consultation, j'ai été impressionnée par son écoute attentive et son professionnalisme. Elle a su prendre le temps d'expliquer chaque étape du diagnostic.",
+  },
+  {
+    name: "Jean (JP D)",
+    context: "Couronnes & soins · Google",
+    quote:
+      "Je tiens à remercier chaleureusement le Dr Wissal Qafli pour son professionnalisme exceptionnel. J'ai effectué plusieurs soins, dont des extractions et la pose de couronnes, et tout s'est déroulé parfaitement.",
+  },
+  {
+    name: "Hanane Marhom",
+    context: "Soins & accueil · Google",
+    quote:
+      "Très bonne expérience. Une personne très gentille et professionnelle. Service de qualité, je recommande vivement !",
+  },
+  {
+    name: "PPTips",
+    context: "Cabinet & délicatesse · Google",
+    quote:
+      "Professionnelle, accueillante et très à l'écoute. Aimable et empathique, cabinet bien équipé. Les soins et interventions sont faits avec délicatesse et tact.",
+  },
+  {
+    name: "Kin Nam",
+    context: "Accueil · Google",
+    quote: "شكرا على المعاملة وحسن الاستقبال 😍",
+  },
+  {
+    name: "Mahdi Skalli",
+    context: "Soins & accueil · Google",
+    quote:
+      "Soins au top. Très bon accueil, attentive et professionnelle. Je la recommande.",
+  },
+  {
+    name: "Hakima Erggali",
+    context: "Consultation · Google",
+    quote:
+      "Très accueillante, professionnelle dans son travail et très correcte.",
   },
 ];
+
+export const GOOGLE_MAPS_REVIEWS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Cabinet+Dentaire+Dr+Wissal+Qafli+Agadir";
 
 // FAQ
 export const FAQS = [
