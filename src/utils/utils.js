@@ -1,7 +1,7 @@
 export const navLinks = [
   { id: "accueil", label: "Accueil" },
-  { id: "apropos", label: "À propos" },
   { id: "soins", label: "Soins" },
+  { id: "apropos", label: "À propos" },
   { id: "avis", label: "Avis" },
   { id: "faq", label: "FAQ" },
   { id: "contact", label: "Contact" },
@@ -75,49 +75,69 @@ export const SOINS = [
     id: "orthodontie",
     badge: "Spécialité phare",
     title: "Orthodontie",
+    short: "Alignement dentaire pour adultes, enfants et cas complexes.",
     description:
-      "Correction de l'alignement dentaire chez l'enfant et l'adulte, incluant les traitements orthodontiques complexes.",
-    points: ["Adultes & enfants", "Cas complexes & canines"],
+      "Correction précise de l'alignement dentaire et des décalages chez l'enfant et l'adulte, incluant les traitements orthodontiques complexes (canines incluses ou ectopiques).",
+    points: [
+      "Adultes & enfants",
+      "Cas complexes & canines",
+      "Bilan & devis détaillé",
+    ],
+    image: "/soin-orthodontie.webp",
   },
   {
     id: "esthetique",
     badge: "Sourire",
     title: "Dentisterie esthétique",
+    short: "Éclat naturel du sourire et blanchiment dentaire encadré.",
     description:
-      "Soins dédiés à l'harmonie et à l'éclat naturel de votre sourire, dont le blanchiment dentaire encadré.",
-    points: ["Blanchiment dentaire", "Esthétique du sourire"],
+      "Soins dédiés à l'harmonie, la forme et la luminosité de votre sourire avec des techniques respectueuses de l'émail.",
+    points: ["Blanchiment dentaire", "Esthétique du sourire", "Rendu naturel"],
+    image: "/soin-esthetique.webp",
   },
   {
     id: "protheses",
     badge: "Restauration",
     title: "Prothèses dentaires",
+    short: "Restaurations fixes ou amovibles sur mesure.",
     description:
-      "Remplacement et restauration fonctionnelle et esthétique des dents absentes ou abîmées.",
-    points: ["Prothèses fixes & amovibles", "Devis personnalisé"],
+      "Remplacement et restauration fonctionnelle et esthétique des dents absentes ou fragilisées pour retrouver confort de mastication et naturel.",
+    points: [
+      "Prothèses fixes & amovibles",
+      "Adaptation précise",
+      "Devis personnalisé",
+    ],
+    image: "/soin-protheses.webp",
   },
   {
     id: "endodontie",
     badge: "Conservation",
     title: "Endodontie",
+    short: "Traitement précis de l'intérieur de la dent.",
     description:
-      "Traitement précis de l'intérieur de la dent afin de soulager la douleur et préserver vos dents naturelles.",
-    points: ["Traitement canalaire", "Soins conservateurs"],
+      "Soins canalaires rigoureux visant à éliminer l'infection ou la douleur et à préserver durablement vos dents naturelles.",
+    points: ["Traitement canalaire", "Soins conservateurs", "Confort optimisé"],
+    image: "/soin-endodontie.webp",
   },
   {
     id: "pedodontie",
     badge: "Enfants",
     title: "Pédodontie",
+    short: "Soins doux et rassurants pensés pour les enfants.",
     description:
-      "Soins dentaires doux et adaptés aux plus jeunes pour prévenir les caries et accompagner la croissance.",
-    points: ["Approche rassurante", "Suivi préventif"],
+      "Accompagnement bienveillant des plus jeunes : prévention, soins des caries et suivi de la croissance dentaire sans appréhension.",
+    points: ["Approche douce", "Prévention précoce", "Suivi de croissance"],
+    image: "/soin-pedodontie.webp",
   },
   {
     id: "parodontologie",
     badge: "Gencives",
     title: "Parodontologie",
+    short: "Prévention et traitement des maladies des gencives.",
     description:
-      "Dépistage et prise en charge des maladies des gencives et des tissus de soutien des dents.",
-    points: ["Santé gingivale", "Détartrage & suivi"],
+      "Dépistage, détartrage approfondi et prise en charge des inflammations gingivales pour préserver les tissus de soutien des dents.",
+    points: ["Santé des gencives", "Détartrage & soins", "Suivi régulier"],
+    image: "/soin-parodontologie.webp",
   },
 ];
 
