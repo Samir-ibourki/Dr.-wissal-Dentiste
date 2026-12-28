@@ -1,9 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dr--wissal-dentiste</title>
+
+    <!-- Favicon (Logo dyalna 7da title) & Theme Color -->
+    <link rel="icon" type="image/webp" href="/logo-icon.webp" />
+    <link rel="apple-touch-icon" href="/logo-icon.webp" />
+    <meta name="theme-color" content="#6D84F7" />
+
+    <!-- Primary SEO -->
+    <title>Dr Wissal Qafli — Dentiste &amp; Orthodontiste à Agadir</title>
+    <meta
+      name="description"
+      content="Cabinet Dentaire Dr Wissal Qafli à Agadir (Av. Hassan II, en face de Daily's) : orthodontie adultes et enfants, esthétique du sourire, prothèses, endodontie et pédodontie."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://dr-wissalQalfi.vercel.app/" />
+
+    <!-- Local Geo Signals -->
+    <meta name="geo.region" content="MA-09" />
+    <meta name="geo.placename" content="Agadir, Maroc" />
+
+    <!-- Preload Hero Visual for fast LCP -->
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-tooth.webp"
+      fetchpriority="high"
+    />
+
+    <!-- WhatsApp / Facebook / LinkedIn Preview (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_MA" />
+    <meta property="og:site_name" content="Cabinet Dentaire Dr Wissal Qafli" />
+    <meta property="og:url" content="https://dr-wissalQalfi.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Dr Wissal Qafli — Dentiste & Orthodontiste à Agadir"
+    />
+    <meta
+      property="og:description"
+      content="Soins dentaires complets, orthodontie adultes & enfants et esthétique du sourire au centre d'Agadir. Note 4,6/5 sur 41 avis patients."
+    />
+    <meta
+      property="og:image"
+      content="https://dr-wissalQalfi.vercel.app/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cabinet Dentaire Dr Wissal Qafli — Agadir"
+    />
+
+    <!-- X / Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Dr Wissal Qafli — Dentiste & Orthodontiste à Agadir"
+    />
+    <meta
+      name="twitter:description"
+      content="Soins dentaires et orthodontie adultes & enfants au cœur d'Agadir (Av. Hassan II)."
+    />
+    <meta
+      name="twitter:image"
+      content="https://dr-wissalQalfi.vercel.app/og-image.jpg"
+    />
+
+    <!-- Structured Data (JSON-LD) for Local Dental SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "Cabinet Dentaire Dr Wissal Qafli",
+        "description": "Cabinet dentaire et d'orthodontie à Agadir : orthodontie adultes et enfants, dentisterie esthétique, prothèses, endodontie, pédodontie et parodontologie.",
+        "url": "https://dr-wissalQalfi.vercel.app/",
+        "image": "https://dr-wissalQalfi.vercel.app/og-image.jpg",
+        "telephone": "+212528383837",
+        "medicalSpecialty": ["Dentistry", "Orthodontics"],
+        "availableLanguage": ["French", "Arabic"],
+        "sameAs": [
+          "https://www.instagram.com/cabinet.dentaire.wissal.qafli/",
+          "https://www.dabadoc.com/ma/dentiste/agadir/wissal-qafli"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Avenue Hassan II, Rue des Orangers, Immeuble Essaada, 1er étage, Bureau N° 4",
+          "addressLocality": "Agadir",
+          "postalCode": "80000",
+          "addressRegion": "Souss-Massa",
+          "addressCountry": "MA"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "08:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "15:00",
+            "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday"],
+            "opens": "08:30",
+            "closes": "13:00"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
