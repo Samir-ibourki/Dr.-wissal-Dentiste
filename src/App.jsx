@@ -1,5 +1,6 @@
 import Apropos from "./components/Apropos";
 import Avis from "./components/Avix";
+import Contact from "./components/Contact";
 import FAQ from "./components/FAQ";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
@@ -14,6 +15,7 @@ function App() {
       <Apropos />
       <Avis />
       <FAQ />
+      <Contact />
     </>
   );
 }
