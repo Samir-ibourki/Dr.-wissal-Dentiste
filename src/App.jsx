@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Apropos from "./components/Apropos";
 import Avis from "./components/Avix";
 import Contact from "./components/Contact";
 import FAQ from "./components/FAQ";
+//import FloatingContact from "./components/FloatingContact";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
@@ -17,7 +19,10 @@ function App() {
       <Avis />
       <FAQ />
       <Contact />
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
+      {/* <FloatingContact /> */}
     </>
   );
 }
