@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Clock,
   MapPin,
-  MessageCircle,
   Navigation,
   Phone,
 } from "lucide-react";
@@ -26,6 +25,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 function buildWhatsAppUrl(text) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
+function WhatsAppIcon({ className = "size-4" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.5 22l5.08-1.06A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-3.01.63.64-2.94-.2-.31A8.17 8.17 0 1 1 12.04 20.1Zm4.48-6.12c-.24-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.36-1.7-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.14.16-.24.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.04 0 1.21.88 2.38 1 2.54.13.16 1.73 2.64 4.2 3.7.59.25 1.05.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.45-.59 1.65-1.16.21-.57.21-1.06.15-1.16-.06-.1-.22-.16-.47-.28Z" />
+    </svg>
+  );
 }
 
 export default function Contact() {
@@ -164,7 +176,7 @@ export default function Contact() {
           </h2>
         </div>
 
-        {/* info card left + form card right) */}
+        {/* info card left + form card right */}
         <div className="contact-row mx-auto mt-12 grid max-w-5xl grid-cols-1 items-stretch gap-7 lg:mt-14 lg:grid-cols-12">
           {/* left: contact card */}
           <div className="contact-info-card flex flex-col justify-between rounded-3xl border border-ink/6 bg-white p-7 shadow-[0_14px_40px_rgba(17,19,24,0.05)] sm:p-8 lg:col-span-5">
@@ -177,7 +189,7 @@ export default function Contact() {
                 secrétariat par téléphone ou WhatsApp.
               </p>
 
-              {/* divideer */}
+              {/* divider */}
               <div className="mt-6 divide-y divide-ink/8">
                 {/* phone */}
                 <a
@@ -195,7 +207,7 @@ export default function Contact() {
                   </div>
                 </a>
 
-                {/* whatsApp */}
+                {/* whatsapp */}
                 <a
                   href={buildWhatsAppUrl(WHATSAPP_MSG)}
                   target="_blank"
@@ -203,7 +215,7 @@ export default function Contact() {
                   className="group flex items-start gap-3.5 py-4"
                 >
                   <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-surface-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                    <MessageCircle className="size-4" strokeWidth={1.85} />
+                    <WhatsAppIcon className="size-4" />
                   </span>
                   <div>
                     <p className="text-xs font-semibold text-ink">WhatsApp</p>
@@ -258,7 +270,7 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* right : form cardd */}
+          {/* right : form card */}
           <div className="contact-form-card flex flex-col justify-between rounded-3xl border border-brand/12 bg-[#F6F8FF] p-7 shadow-[0_14px_40px_rgba(109,132,247,0.06)] sm:p-9 lg:col-span-7">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/8 bg-white px-3.5 py-1 text-[11px] font-medium text-ink shadow-2xs">

@@ -11,6 +11,8 @@ export const navLinks = [
 export const PHONE_LABEL = "05 28 38 38 37";
 export const PHONE_TEL = "+212528383837";
 export const WHATSAPP_NUMBER = "212650517940";
+export const INSTAGRAM_URL =
+  "https://www.instagram.com/cabinet.dentaire.wissal.qafli/";
 export const WHATSAPP_MSG =
   "Bonjour, je souhaite prendre rendez-vous au cabinet dentaire du Dr Wissal Qafli.";
 

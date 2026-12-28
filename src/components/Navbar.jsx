@@ -137,14 +137,11 @@ export default function Navbar() {
           className="nav-logo flex items-center gap-2.5 text-[15px] font-medium tracking-tight text-ink"
         >
           <span className="inline-flex size-7.5 items-center justify-center rounded-lg bg-surface-soft text-brand shadow-2xs">
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              className="size-4"
-              aria-hidden="true"
-            >
-              <path d="M7.5 4C5.4 4 4 5.8 4 8.3c0 2.5 1 4.2 1.8 6.8.7 2.2 1.1 4.4 2.3 4.4 1.1 0 1.4-2.1 2.1-3.7.5-1 1-1.3 1.8-1.3s1.3.3 1.8 1.3c.7 1.6 1 3.7 2.1 3.7 1.2 0 1.6-2.2 2.3-4.4.8-2.6 1.8-4.3 1.8-6.8C20 5.8 18.6 4 16.5 4c-1.3 0-2.3.6-3.3 1-.8.3-1.6.3-2.4 0C9.8 4.6 8.8 4 7.5 4Z" />
-            </svg>
+            <img
+              src="/logo-icon.webp"
+              alt=""
+              className="size-8 rounded-lg object-contain"
+            />
           </span>
           <span>Dr Wissal Qafli</span>
         </a>
